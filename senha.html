@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Acesso Restrito</title>
+<style>
+body{background:black;color:lime;text-align:center;font-family:Courier New;}
+</style>
+</head>
+
+<body>
+
+<h1>ARQUIVO DESCRIPTOGRAFADO</h1>
+
+<input type="password" id="senha">
+<button onclick="verificar()">Entrar</button>
+
+<script>
+function verificar(){
+if(document.getElementById("senha").value=="LHUBER1914"){
+window.location="segredo.html";
+}else{
+alert("Acesso negado.");
+}
+}
+</script>
+
+</body>
+</html>
