@@ -1,0 +1,830 @@
+/* ============================
+   ContosBizarros.com
+   Forum Paranormal desde 2003
+   ============================ */
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Creepster&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --verde: #00ff00;
+  --verde-escuro: #003300;
+  --verde-fosco: #0f3f0f;
+  --ciano: #7fffff;
+  --ciano-escuro: #004444;
+  --vermelho: #ff0000;
+  --vermelho-escuro: #330000;
+  --bg: #0a0a0a;
+  --bg-painel: #050505;
+  --borda: #0f3f3f;
+  --texto: #cfffff;
+  --font-forum: 'Verdana', 'Tahoma', 'Geneva', sans-serif;
+  --font-mono: 'VT323', 'Courier New', monospace;
+  --font-creepy: 'Creepster', cursive;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--texto);
+  font-family: var(--font-forum);
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* --- CRT SCANLINES --- */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.15) 0px,
+    rgba(0,0,0,0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* --- NOISE --- */
+body::after {
+  content: '';
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+  animation: noise 0.5s steps(8) infinite;
+}
+
+@keyframes noise {
+  0%,100% { transform: translate(0,0); }
+  10% { transform: translate(-5%,-5%); }
+  30% { transform: translate(5%,-10%); }
+  50% { transform: translate(-10%,5%); }
+  70% { transform: translate(0,10%); }
+  90% { transform: translate(10%,5%); }
+}
+
+@keyframes flicker {
+  0%,97%,100% { opacity: 1; }
+  98% { opacity: 0.8; }
+  99% { opacity: 0.9; }
+}
+
+@keyframes glitch {
+  0%,90%,100% {
+    transform: none;
+    text-shadow: 0 0 10px var(--verde);
+  }
+  91% {
+    transform: skewX(-2deg) translateX(2px);
+    text-shadow: -3px 0 #ff0000, 3px 0 #0000ff;
+  }
+  92% {
+    transform: skewX(1deg) translateX(-1px);
+    text-shadow: 2px 0 #ff0000, -2px 0 #0000ff;
+  }
+  95% {
+    transform: skewX(3deg) translateX(-3px);
+    text-shadow: -4px 0 #ff0000, 4px 0 #0000ff;
+  }
+  96% { transform: none; text-shadow: 0 0 10px var(--verde); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%,100% { text-shadow: 0 0 5px var(--verde); }
+  50% { text-shadow: 0 0 15px var(--verde), 0 0 30px var(--verde); }
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes cursor-blink {
+  0%,100% { border-color: var(--verde); }
+  50% { border-color: transparent; }
+}
+
+.glitch { animation: glitch 4s infinite; }
+.blink { animation: blink 1s step-end infinite; }
+
+.glow {
+  text-shadow:
+    0 0 5px var(--verde),
+    0 0 10px var(--verde),
+    0 0 20px var(--verde),
+    0 0 40px var(--verde);
+}
+
+/* --- SCROLLBAR --- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #000; border-left: 1px solid var(--verde-escuro); }
+::-webkit-scrollbar-thumb { background: var(--verde-escuro); border: 1px solid var(--verde); }
+::-webkit-scrollbar-thumb:hover { background: var(--verde-fosco); }
+
+::selection { background: var(--verde); color: #000; }
+
+/* --- LINKS --- */
+a {
+  color: var(--ciano);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+a:hover {
+  color: var(--verde);
+  text-shadow: 0 0 8px var(--verde);
+}
+
+/* ========================
+   HEADER
+   ======================== */
+.header {
+  background: linear-gradient(180deg, #001a1a 0%, #000a0a 50%, #000 100%);
+  border-bottom: 3px solid var(--verde);
+  padding: 20px 15px 15px;
+  text-align: center;
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--verde);
+  box-shadow: 0 0 15px var(--verde), 0 0 30px var(--verde);
+}
+
+.header h1 {
+  font-family: var(--font-creepy);
+  font-size: 42px;
+  color: var(--verde);
+  text-shadow:
+    0 0 10px var(--verde),
+    0 0 20px var(--verde),
+    0 0 40px var(--verde),
+    0 0 80px rgba(0,255,0,0.3);
+  letter-spacing: 4px;
+  animation: glitch 5s infinite, flicker 8s infinite;
+  margin-bottom: 5px;
+}
+
+.header .subtitulo {
+  font-size: 12px;
+  color: var(--ciano);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* --- TICKER --- */
+.ticker {
+  background: #000;
+  border-bottom: 1px solid var(--verde-escuro);
+  padding: 4px 0;
+  overflow: hidden;
+  font-size: 11px;
+  color: var(--verde);
+  font-family: var(--font-mono);
+}
+
+.ticker-content {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll-left 35s linear infinite;
+}
+
+/* --- MENU --- */
+.menu {
+  background: linear-gradient(180deg, #0a1a0a, #000);
+  padding: 8px;
+  text-align: center;
+  border-bottom: 2px solid var(--verde);
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.menu a {
+  color: var(--ciano);
+  padding: 4px 16px;
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: var(--verde);
+  border-color: var(--verde);
+  background: rgba(0,255,0,0.05);
+  text-shadow: 0 0 8px var(--verde);
+}
+
+/* --- BANNER ADS --- */
+.banner-ad {
+  text-align: center;
+  padding: 10px;
+  margin: 10px auto;
+  max-width: 728px;
+  border: 1px dashed var(--verde-escuro);
+  background: #000;
+  font-size: 11px;
+  color: #555;
+  animation: flicker 6s infinite;
+  font-family: var(--font-mono);
+}
+
+.banner-ad a { color: yellow; font-weight: bold; }
+.banner-ad .ad-blink { animation: blink 0.8s step-end infinite; color: #ff0; }
+.banner-ad .ad-red { color: #f00; font-size: 13px; }
+
+/* --- CONTAINER --- */
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* --- LAYOUT --- */
+.layout {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.main-content { flex: 1; min-width: 0; }
+
+.sidebar {
+  width: 210px;
+  flex-shrink: 0;
+}
+
+/* --- PANELS --- */
+.painel {
+  background: var(--bg-painel);
+  border: 1px solid var(--verde-escuro);
+  margin-bottom: 15px;
+}
+
+.painel-titulo {
+  background: linear-gradient(90deg, #001a00, #000);
+  border-bottom: 1px solid var(--verde);
+  padding: 6px 10px;
+  color: var(--verde);
+  font-weight: bold;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.painel-conteudo {
+  padding: 10px;
+  font-size: 12px;
+}
+
+/* ========================
+   FORUM TABLE
+   ======================== */
+.forum-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.forum-table th {
+  background: linear-gradient(180deg, #001f1f, #000a0a);
+  border: 1px solid var(--verde);
+  padding: 8px 10px;
+  color: var(--verde);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: left;
+}
+
+.forum-table td {
+  border: 1px solid var(--borda);
+  padding: 8px 10px;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.forum-table tr:hover td {
+  background: rgba(0,255,0,0.03);
+}
+
+.forum-table td a { font-weight: bold; }
+
+.forum-table .col-icon { width: 28px; text-align: center; font-size: 14px; }
+.forum-table .col-topic { }
+.forum-table .col-author,
+.forum-table .col-replies,
+.forum-table .col-last {
+  text-align: center;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+.forum-table tr.sticky td {
+  background: rgba(0,255,0,0.04);
+  border-color: var(--verde-escuro);
+}
+
+.topic-desc {
+  display: block;
+  font-size: 10px;
+  color: #666;
+  font-weight: normal;
+  margin-top: 2px;
+}
+
+/* ========================
+   FORUM POSTS
+   ======================== */
+.post {
+  display: flex;
+  background: var(--bg-painel);
+  border: 1px solid var(--verde-escuro);
+  margin: 15px 0;
+  transition: border-color 0.3s;
+}
+
+.post:hover { border-color: var(--verde); }
+
+.post-user {
+  width: 180px;
+  background: #000;
+  border-right: 1px solid var(--verde-escuro);
+  text-align: center;
+  padding: 12px 8px;
+  flex-shrink: 0;
+}
+
+.post-user img.avatar {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border: 2px solid var(--verde);
+  filter: grayscale(30%) contrast(1.2);
+  transition: filter 0.3s, box-shadow 0.3s;
+}
+
+.post-user img.avatar:hover {
+  filter: grayscale(0%) contrast(1) brightness(1.2);
+  box-shadow: 0 0 15px var(--verde);
+}
+
+.post-user .username {
+  font-weight: bold;
+  color: var(--ciano);
+  margin: 5px 0 2px;
+  font-size: 13px;
+}
+
+.post-user .rank {
+  color: var(--verde);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.post-user .user-info {
+  font-size: 10px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.post-user .rep-bar {
+  height: 6px;
+  background: #0a1a0a;
+  margin: 8px 5px;
+  border: 1px solid var(--verde-escuro);
+}
+
+.post-user .rep-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--verde-escuro), var(--verde));
+  box-shadow: 0 0 5px var(--verde);
+}
+
+.post-user .user-links {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.post-user .user-links a {
+  display: inline-block;
+  margin: 2px 4px;
+}
+
+.post-content {
+  flex: 1;
+  padding: 12px 15px;
+  min-width: 0;
+}
+
+.post-header {
+  border-bottom: 1px dashed var(--verde-escuro);
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  color: var(--verde);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-header .post-number { color: #555; }
+
+.post-body {
+  line-height: 1.7;
+  word-wrap: break-word;
+}
+
+.post-body p { margin-bottom: 8px; }
+
+.quote {
+  border-left: 3px solid var(--verde);
+  background: rgba(0,255,0,0.03);
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-size: 12px;
+  color: var(--ciano);
+}
+
+.quote .quote-author {
+  font-weight: bold;
+  color: var(--verde);
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.post-signature {
+  border-top: 1px dashed var(--verde-escuro);
+  margin-top: 15px;
+  padding-top: 8px;
+  font-size: 11px;
+  color: #666;
+  font-style: italic;
+}
+
+/* ========================
+   SHOUTBOX
+   ======================== */
+.shoutbox {
+  background: #000;
+  border: 1px solid var(--verde-escuro);
+  padding: 8px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+
+.shout { margin: 3px 0; line-height: 1.4; }
+.shout-time { color: #555; }
+.shout-user { font-weight: bold; color: var(--verde); }
+.shout-msg { color: var(--texto); }
+
+/* ========================
+   FOOTER
+   ======================== */
+.footer {
+  text-align: center;
+  border-top: 2px solid var(--verde);
+  padding: 15px 10px;
+  margin-top: 20px;
+  font-size: 11px;
+  color: #555;
+  position: relative;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--verde);
+  box-shadow: 0 0 10px var(--verde);
+}
+
+.footer .stats { color: var(--ciano); margin-bottom: 5px; }
+.footer .visitors { font-family: var(--font-mono); color: var(--verde); }
+
+/* ========================
+   PASSWORD PAGE
+   ======================== */
+.password-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+}
+
+.password-page h1 {
+  font-family: var(--font-mono);
+  color: var(--verde);
+  font-size: 28px;
+  animation: glitch 3s infinite;
+  margin-bottom: 20px;
+}
+
+.terminal {
+  background: #000;
+  border: 1px solid var(--verde);
+  padding: 20px 25px;
+  max-width: 500px;
+  width: 90%;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--verde);
+  box-shadow: 0 0 20px rgba(0,255,0,0.1);
+}
+
+.terminal .prompt { color: var(--verde); }
+
+.terminal input[type="password"],
+.terminal input[type="text"] {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--verde);
+  color: var(--verde);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+  padding: 5px 0;
+  margin: 10px 0;
+  caret-color: var(--verde);
+}
+
+.terminal button,
+.btn-terminal {
+  background: var(--verde-escuro);
+  color: var(--verde);
+  border: 1px solid var(--verde);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  padding: 8px 25px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.terminal button:hover,
+.btn-terminal:hover {
+  background: var(--verde);
+  color: #000;
+  box-shadow: 0 0 15px var(--verde);
+}
+
+/* ========================
+   SECRET PAGE
+   ======================== */
+.secret-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+  font-family: var(--font-mono);
+}
+
+.secret-page h1 {
+  color: var(--vermelho);
+  text-shadow: 0 0 10px var(--vermelho), 0 0 20px var(--vermelho);
+  animation: glitch 2s infinite;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+.secret-page .secret-line {
+  color: var(--vermelho);
+  font-size: 18px;
+  margin: 10px 0;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.secret-page .secret-line:nth-child(2) { animation-delay: 1.5s; }
+.secret-page .secret-line:nth-child(3) { animation-delay: 3s; }
+.secret-page .secret-line:nth-child(4) { animation-delay: 4.5s; }
+.secret-page .secret-line:nth-child(5) { animation-delay: 6s; }
+.secret-page .secret-line:nth-child(6) { animation-delay: 7.5s; }
+
+/* ========================
+   HACKED PAGE
+   ======================== */
+.hacked-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+  font-family: var(--font-mono);
+  position: relative;
+}
+
+.hacked-page h1 {
+  color: var(--verde);
+  font-size: 36px;
+  animation: glitch 1.5s infinite;
+  text-shadow: 0 0 20px var(--verde);
+}
+
+.hacked-page p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.hacked-page .ip-warning {
+  color: var(--vermelho);
+  font-size: 12px;
+  animation: blink 1.2s step-end infinite;
+  margin-top: 20px;
+}
+
+.matrix-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  opacity: 0.15;
+}
+
+/* ========================
+   ABOUT PAGE
+   ======================== */
+.about-page {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.about-page h2 {
+  color: var(--verde);
+  border-bottom: 1px solid var(--verde-escuro);
+  padding-bottom: 5px;
+  margin: 25px 0 10px;
+  font-size: 16px;
+}
+
+.about-page .staff-list {
+  list-style: none;
+  padding: 0;
+}
+
+.about-page .staff-list li {
+  padding: 3px 0;
+}
+
+.about-page .staff-list li::before {
+  content: '> ';
+  color: var(--verde);
+  font-family: var(--font-mono);
+}
+
+.about-page .rules {
+  border: 1px solid var(--verde-escuro);
+  background: #000;
+  padding: 12px;
+  font-size: 12px;
+}
+
+.about-page .rules li {
+  margin: 5px 0;
+  padding-left: 5px;
+}
+
+/* ========================
+   HIDDEN ELEMENTS
+   ======================== */
+.hidden-text {
+  color: var(--bg);
+  transition: color 0.5s;
+  user-select: all;
+}
+
+.hidden-text::selection {
+  color: var(--vermelho);
+  background: var(--vermelho-escuro);
+}
+
+/* ========================
+   SOUND TOGGLE
+   ======================== */
+.sound-toggle {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 9990;
+  background: #000;
+  border: 1px solid var(--verde-escuro);
+  color: var(--verde);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  opacity: 0.5;
+}
+
+.sound-toggle:hover {
+  opacity: 1;
+  border-color: var(--verde);
+}
+
+/* ========================
+   NOTIFICATION
+   ======================== */
+.notification {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background: #000;
+  border: 1px solid var(--verde-escuro);
+  color: var(--verde);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 14px;
+  z-index: 9990;
+  opacity: 0;
+  transition: opacity 0.5s;
+  max-width: 250px;
+}
+
+.notification.show { opacity: 0.85; }
+
+/* ========================
+   RESPONSIVE
+   ======================== */
+@media (max-width: 768px) {
+  .header h1 { font-size: 28px; letter-spacing: 2px; }
+  .container { padding: 10px; }
+
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; order: 2; }
+  .main-content { order: 1; }
+
+  .post { flex-direction: column; }
+  .post-user {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--verde-escuro);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .post-user img.avatar { width: 60px; height: 60px; }
+  .post-user .rep-bar { display: none; }
+  .post-user .user-info { display: none; }
+
+  .forum-table .col-replies,
+  .forum-table .col-last { display: none; }
+
+  .menu { gap: 2px; }
+  .menu a { padding: 4px 10px; font-size: 11px; }
+  .banner-ad { display: none; }
+}
+
+@media (max-width: 480px) {
+  .header h1 { font-size: 22px; }
+  .forum-table .col-author { display: none; }
+  .post-user { flex-direction: column; text-align: center; }
+}
