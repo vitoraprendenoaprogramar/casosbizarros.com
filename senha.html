@@ -1,28 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acesso Restrito</title>
-<style>
-body{background:black;color:lime;text-align:center;font-family:Courier New;}
-</style>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-
 <body>
+<!-- NIVEL DE ACESSO: RESTRITO -->
+<!-- cipher: rot13(YUHO1RE4191) -->
 
-<h1>ARQUIVO DESCRIPTOGRAFADO</h1>
+<div class="header">
+  <h1>ContosBizarros.com</h1>
+  <div class="subtitulo">Forum paranormal desde 2003</div>
+</div>
 
-<input type="password" id="senha">
-<button onclick="verificar()">Entrar</button>
+<div class="menu">
+  <a href="index.html">Inicio</a>
+  <a href="topico_huber.html">Relatos</a>
+  <a href="senha.html" class="active">Arquivos</a>
+  <a href="hackeado.html">Desaparecidos</a>
+  <a href="sobre.html">Sobre</a>
+</div>
+
+<div class="container">
+<div class="password-page">
+
+  <h1 class="glitch">ARQUIVO CRIPTOGRAFADO</h1>
+
+  <div class="terminal">
+    <div class="prompt">ContosBizarros://arquivos/restrito$</div>
+    <p style="margin:10px 0;font-size:14px;color:#777;">Este diretorio requer autorizacao de nivel 3.</p>
+    <p style="margin:10px 0;font-size:14px;color:#777;">Insira a chave de acesso:</p>
+
+    <input type="password" id="senha" placeholder="_ _ _ _ _ _ _ _ _ _" autofocus>
+    <br>
+    <button onclick="verificar()">DESCRIPTOGRAFAR</button>
+
+    <p id="erro-msg" style="color:var(--vermelho);margin-top:15px;display:none;"></p>
+    <p id="tentativas" style="color:#555;font-size:12px;margin-top:10px;"></p>
+  </div>
+
+  <p style="margin-top:30px;font-size:11px;color:#333;">
+    Dica: O nome completo esta no topico. O ano esta na historia.
+  </p>
+
+</div>
+</div>
+
+<div class="footer">
+  &copy; 2003 &mdash; ContosBizarros.com by aNjoCaiDooo
+</div>
+
+<button class="sound-toggle" id="sound-toggle">&#9835; SOM: OFF</button>
+<script src="effects.js"></script>
 
 <script>
-function verificar(){
-if(document.getElementById("senha").value=="LHUBER1914"){
-window.location="segredo.html";
-}else{
-alert("Acesso negado.");
+var tentativas = 0;
+var msgs = [
+  "Acesso negado.",
+  "Chave incorreta. Tentativa registrada.",
+  "AVISO: Atividade suspeita detectada.",
+  "Seu IP foi registrado.",
+  "Ultima tentativa antes do bloqueio...",
+  "..."
+];
+
+function verificar() {
+  var s = document.getElementById("senha").value;
+  if (s === "LHUBER1914") {
+    document.querySelector('.terminal').style.borderColor = 'var(--verde)';
+    document.querySelector('.terminal').innerHTML = '<p style="color:var(--verde);font-size:18px;">ACESSO CONCEDIDO</p><p style="color:var(--verde);">Redirecionando...</p>';
+    setTimeout(function() { window.location = "segredo.html"; }, 2000);
+  } else {
+    var erroEl = document.getElementById("erro-msg");
+    erroEl.style.display = "block";
+    erroEl.textContent = msgs[Math.min(tentativas, msgs.length - 1)];
+    document.querySelector('.terminal').style.borderColor = 'var(--vermelho)';
+    setTimeout(function() { document.querySelector('.terminal').style.borderColor = 'var(--verde)'; }, 500);
+    tentativas++;
+    document.getElementById("tentativas").textContent = "Tentativas: " + tentativas;
+  }
 }
-}
+
+document.getElementById("senha").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") verificar();
+});
 </script>
 
 </body>

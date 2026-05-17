@@ -1,159 +1,258 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>ContosBizarros.com</title>
-
-<style>
-body{
-background:#0a0a0a;
-color:#cfffff;
-font-family:Verdana;
-margin:0;
-}
-
-/* TOPO */
-.header{
-background:linear-gradient(#001a1a,#000);
-border-bottom:3px solid lime;
-padding:15px;
-text-align:center;
-color:lime;
-text-shadow:0 0 10px lime;
-}
-
-/* MENU */
-.menu{
-background:#000;
-padding:8px;
-text-align:center;
-border-bottom:2px solid lime;
-}
-
-.menu a{
-color:#7fffff;
-margin:0 15px;
-text-decoration:none;
-font-weight:bold;
-}
-
-.menu a:hover{ color:lime; }
-
-/* CONTAINER */
-.container{
-width:1000px;
-margin:20px auto;
-}
-
-/* TABELA */
-table{
-width:100%;
-border-collapse:collapse;
-}
-
-th{
-background:#001f1f;
-border:1px solid lime;
-padding:6px;
-color:lime;
-}
-
-td{
-border:1px solid #0f3f3f;
-padding:6px;
-}
-
-.footer{
-text-align:center;
-border-top:2px solid lime;
-padding:10px;
-margin-top:20px;
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContosBizarros.com - Forum Paranormal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-
 <body>
+<!-- Se voce esta lendo o codigo fonte... por que? -->
+<!-- Ultima atualizacao do servidor: 18/02/2009 04:33 -->
+<!-- TODO: remover logs do usuario L.Huber - URGENTE -->
 
 <div class="header">
-<h1> ContosBizarros.com </h1>
-Fórum paranormal desde 2003
+  <h1>ContosBizarros.com</h1>
+  <div class="subtitulo">Forum paranormal desde 2003</div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-content">
+    &#9888; AVISO DA ADMINISTRACAO: Parem de postar creepypasta como se fosse real. Estamos de olho. &#9888; &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; NOVO: Sub-forum de avistamentos agora disponivel! &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; Manutencao do servidor prevista para 20/02 &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; Bem-vindos aos novos membros! Leiam as regras antes de postar. &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp; &#9888; O topico sobre a familia Huber foi trancado por motivos legais. &#9888;
+  </div>
 </div>
 
 <div class="menu">
-<a href="index.html">Início</a>
-<a href="topico_huber.html">Relatos</a>
-<a href="senha.html">Arquivos</a>
-<a href="hackeado.html">Desaparecidos</a>
-<a href="#">Sobre</a>
+  <a href="index.html" class="active">Inicio</a>
+  <a href="topico_huber.html">Relatos</a>
+  <a href="senha.html">Arquivos</a>
+  <a href="hackeado.html">Desaparecidos</a>
+  <a href="sobre.html">Sobre</a>
+</div>
+
+<div class="banner-ad">
+  <span class="ad-red">&#9733; VOCE EH O VISITANTE 1.000.000!! &#9733;</span><br>
+  <a href="#">CLIQUE AQUI</a> para ganhar um iPod Nano!! <span class="ad-blink">GRATIS!!!</span><br>
+  <span style="font-size:9px;color:#333;">*sujeito a termos e condicoes que nao existem</span>
 </div>
 
 <div class="container">
+<div class="layout">
+<div class="main-content">
 
-<table>
-<tr>
-<th>Tópico</th>
-<th>Autor</th>
-<th>Respostas</th>
-<th>Último Post</th>
-</tr>
+  <div class="painel">
+    <div class="painel-titulo">&#128227; Bem-vindo ao ContosBizarros.com</div>
+    <div class="painel-conteudo">
+      Sejam bem-vindos ao maior forum paranormal do Brasil (auto-proclamado). Aqui discutimos fenomenos inexplicaveis, lendas urbanas, criptozoologia e tudo que seu professor de fisica diria que nao existe.<br><br>
+      <span style="color:var(--verde);font-size:11px;">&#9658; <a href="sobre.html">Leia as regras</a> antes de postar! &#9658; Nao poste informacoes pessoais! &#9658; Respeite os moderadores!</span>
+    </div>
+  </div>
 
-<tr>
-<td><a href="topico_huber.html"> pq Caáyara eh tao esquisita?</a></td>
-<td>xXdArKaNgElXx</td>
-<td>12</td>
-<td>Hoje 03:17</td>
-</tr>
+  <div class="painel">
+    <div class="painel-titulo">&#128196; Topicos Recentes</div>
+    <div class="painel-conteudo" style="padding:0;">
+      <table class="forum-table">
+        <tr>
+          <th class="col-icon"></th>
+          <th class="col-topic">Topico</th>
+          <th class="col-author">Autor</th>
+          <th class="col-replies">Resp.</th>
+          <th class="col-last">Ultimo Post</th>
+        </tr>
+        <tr class="sticky">
+          <td class="col-icon">&#128204;</td>
+          <td class="col-topic">
+            <a href="#">REGRAS DO FORUM - LEIAM ANTES DE POSTAR</a>
+            <span class="topic-desc">Atualizado em 01/01/2009 por aNjoCaiDooo</span>
+          </td>
+          <td class="col-author">aNjoCaiDooo</td>
+          <td class="col-replies">0</td>
+          <td class="col-last">01/01/09</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128293;</td>
+          <td class="col-topic">
+            <a href="topico_huber.html">pq Caayara eh tao esquisita?</a>
+            <span class="topic-desc">Sobre a familia fundadora e a mansao</span>
+          </td>
+          <td class="col-author">xXdArKaNgElXx</td>
+          <td class="col-replies">12</td>
+          <td class="col-last">Hoje 03:17</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128172;</td>
+          <td class="col-topic">
+            <a href="#">Lua ficou vermelha do nada</a>
+            <span class="topic-desc">Alguem mais viu ontem a noite??</span>
+          </td>
+          <td class="col-author">CacadorNoturno</td>
+          <td class="col-replies">8</td>
+          <td class="col-last">Hoje 01:02</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128293;</td>
+          <td class="col-topic">
+            <a href="#">Fotos estranhas de alienigenas REAIS!!!!!1!</a>
+            <span class="topic-desc">Meu tio que eh militar me mandou</span>
+          </td>
+          <td class="col-author">MarvinBR</td>
+          <td class="col-replies">21</td>
+          <td class="col-last">Ontem</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128172;</td>
+          <td class="col-topic"><a href="#">Vcs saum eh burro d acredita em monstro lol</a></td>
+          <td class="col-author">KratosCRAFT</td>
+          <td class="col-replies">4</td>
+          <td class="col-last">Ontem</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128172;</td>
+          <td class="col-topic">
+            <a href="#">acho que minha mae e meu pai</a>
+            <span class="topic-desc">gente socorro</span>
+          </td>
+          <td class="col-author">quemhdki</td>
+          <td class="col-replies">9</td>
+          <td class="col-last">Ontem</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128274;</td>
+          <td class="col-topic">
+            <a href="#" style="color:#666;text-decoration:line-through;">Meu nome e Samara, tenho 13 anos, teria...</a>
+            <span class="topic-desc" style="color:var(--vermelho);">[TOPICO TRANCADO]</span>
+          </td>
+          <td class="col-author">RelicHunter</td>
+          <td class="col-replies">15</td>
+          <td class="col-last">2 dias</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128172;</td>
+          <td class="col-topic">
+            <a href="#">gato falante de Caayara</a>
+            <span class="topic-desc">juro que nao eh zueira</span>
+          </td>
+          <td class="col-author">medrosinhodasilva</td>
+          <td class="col-replies">3</td>
+          <td class="col-last">3 dias</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128172;</td>
+          <td class="col-topic">
+            <a href="#">O som que vem do porao a noite</a>
+            <span class="topic-desc">Nao consigo dormir tem 3 dias</span>
+          </td>
+          <td class="col-author">insone_2009</td>
+          <td class="col-replies">7</td>
+          <td class="col-last">4 dias</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128274;</td>
+          <td class="col-topic">
+            <a href="#" style="color:#666;text-decoration:line-through;">Documentos sobre a familia H**** [CENSURADO]</a>
+            <span class="topic-desc" style="color:var(--vermelho);">[REMOVIDO PELA ADMINISTRACAO]</span>
+          </td>
+          <td class="col-author"><span style="color:var(--vermelho);">[BANIDO]</span></td>
+          <td class="col-replies">34</td>
+          <td class="col-last">5 dias</td>
+        </tr>
+        <tr>
+          <td class="col-icon">&#128172;</td>
+          <td class="col-topic"><a href="#">alguem sabe hackear orkut?? (serio)</a></td>
+          <td class="col-author">h4ck3r_m1r1m</td>
+          <td class="col-replies">2</td>
+          <td class="col-last">1 sem</td>
+        </tr>
+      </table>
+    </div>
+  </div>
 
-<tr>
-<td>Lua ficou vermelha do nada</td>
-<td>CaçadorNoturno</td>
-<td>8</td>
-<td>Hoje 01:02</td>
-</tr>
+  <div style="text-align:center;padding:10px;font-size:11px;color:#555;">
+    Paginas: <span style="color:var(--verde);">[1]</span> <a href="#">2</a> <a href="#">3</a> <a href="#">...</a> <a href="#">17</a>
+  </div>
 
-<tr>
-<td>Fotos estranhas de alienigenas REAIS!!!!!1!</td>
-<td>MarvinBR</td>
-<td>21</td>
-<td>Ontem</td>
-</tr>
+</div>
 
-<tr>
-<td>Vcs saum eh burro d acredita em monstro lol</td>
-<td>KratosCRAFT</td>
-<td>4</td>
-<td>Ontem</td>
-</tr>
+<div class="sidebar">
 
-<tr>
-<td>acho que minha mãe é meu pai</td>
-<td>quemhdki</td>
-<td>9</td>
-<td>Ontem</td>
-</tr>
+  <div class="painel">
+    <div class="painel-titulo">&#128488; Shoutbox</div>
+    <div class="painel-conteudo" style="padding:0;">
+      <div class="shoutbox">
+        <div class="shout"><span class="shout-time">[01:03]</span> <span class="shout-user">CacadorNoturno:</span> <span class="shout-msg">vcs viram a lua hj??</span></div>
+        <div class="shout"><span class="shout-time">[01:15]</span> <span class="shout-user">KratosCRAFT:</span> <span class="shout-msg">lua eh lua man</span></div>
+        <div class="shout"><span class="shout-time">[01:22]</span> <span class="shout-user">MarvinBR:</span> <span class="shout-msg">ignorancia eh uma bencao</span></div>
+        <div class="shout"><span class="shout-time">[02:01]</span> <span class="shout-user">xXdArKaNgElXx:</span> <span class="shout-msg">alguem ta online? preciso de ajuda</span></div>
+        <div class="shout"><span class="shout-time">[02:13]</span> <span class="shout-user">xXdArKaNgElXx:</span> <span class="shout-msg">postei sobre a cidade la, vejam</span></div>
+        <div class="shout"><span class="shout-time">[03:44]</span> <span class="shout-user">ShadowHUEHUEHUE:</span> <span class="shout-msg">fui perto da mansao e voltei correndo kkkk</span></div>
+        <div class="shout"><span class="shout-time">[03:50]</span> <span class="shout-user" style="color:var(--vermelho);">???:</span> <span class="shout-msg" style="color:var(--vermelho);">nao voltem la</span></div>
+        <div class="shout"><span class="shout-time">[03:51]</span> <span class="shout-user">ShadowHUEHUEHUE:</span> <span class="shout-msg">quem eh vc???</span></div>
+        <div class="shout"><span class="shout-time">[03:55]</span> <span class="shout-user">aNjoCaiDooo:</span> <span class="shout-msg">gente parem de usar o shoutbox pra rp</span></div>
+      </div>
+    </div>
+  </div>
 
-<tr>
-<td>Meu nome é Samara, tenho 13 anos, teria...</td>
-<td>RelicHunter</td>
-<td>15</td>
-<td>2 dias</td>
-</tr>
+  <div class="painel">
+    <div class="painel-titulo">&#127760; Usuarios Online</div>
+    <div class="painel-conteudo">
+      <span style="color:var(--verde);">&#9679;</span> aNjoCaiDooo <span style="color:#555;">(admin)</span><br>
+      <span style="color:var(--verde);">&#9679;</span> xXdArKaNgElXx<br>
+      <span style="color:var(--verde);">&#9679;</span> MarvinBR<br>
+      <span style="color:var(--ciano);">&#9679;</span> CacadorNoturno<br>
+      <span style="color:var(--ciano);">&#9679;</span> ShadowHUEHUEHUE<br>
+      <span style="color:#555;">&#9679;</span> <i>12 visitantes anonimos</i><br>
+      <br>
+      <span style="font-size:10px;color:#555;">Recorde: 89 usuarios em 31/10/2008</span>
+    </div>
+  </div>
 
-<tr>
-<td>gato falante de Caáyara</td>
-<td>medrosinhodasilva</td>
-<td>3</td>
-<td>3 dias</td>
-</tr>
+  <div class="painel">
+    <div class="painel-titulo">&#128202; Estatisticas</div>
+    <div class="painel-conteudo">
+      Topicos: <span style="color:var(--verde);">1.247</span><br>
+      Posts: <span style="color:var(--verde);">18.493</span><br>
+      Membros: <span style="color:var(--verde);">342</span><br>
+      Ultimo: <a href="#">insone_2009</a>
+    </div>
+  </div>
 
+  <div class="painel">
+    <div class="painel-titulo">&#128499; Enquete</div>
+    <div class="painel-conteudo">
+      <b>Vc acredita em fantasmas?</b><br><br>
+      <span style="color:var(--verde);">SIM |||||||||||||| 67%</span><br>
+      <span style="color:var(--ciano);">NAO |||||| 28%</span><br>
+      <span style="color:#555;">TALVEZ || 5%</span><br>
+      <br>
+      <span style="font-size:10px;color:#555;">43 votos</span>
+    </div>
+  </div>
 
-</table>
+  <div class="painel">
+    <div class="painel-conteudo" style="text-align:center;font-family:var(--font-mono);font-size:10px;">
+      <span style="color:yellow;">&#9733;&#9733;&#9733; BAIXE MUSICAS GRATIS &#9733;&#9733;&#9733;</span><br>
+      <a href="#" style="color:#f0f;">www.mp3gratis2009.com.br</a><br>
+      <span style="color:#555;">(nao eh virus confia)</span>
+    </div>
+  </div>
 
+</div>
+</div>
 </div>
 
 <div class="footer">
-Usuários online: 27 | Visitantes: 148.221
+  <div class="stats">
+    Usuarios online: <span style="color:var(--verde);">27</span> &nbsp;|&nbsp;
+    Visitantes: <span class="visitors" id="visitor-count" data-target="148221">0</span>
+  </div>
+  &copy; 2003 &mdash; ContosBizarros.com by aNjoCaiDooo<br>
+  <span style="font-size:9px;">Melhor visualizado em Internet Explorer 6 | Resolucao 1024x768</span><br>
+  <br>
+  <span class="hidden-text">ele ainda esta na mansao. nao confie nos hubers.</span>
 </div>
 
+<button class="sound-toggle" id="sound-toggle">&#9835; SOM: OFF</button>
+<script src="effects.js"></script>
 </body>
 </html>
